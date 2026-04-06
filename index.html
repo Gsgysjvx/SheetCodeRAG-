@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheetCodeRAG</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SheetCodeRAG</p>
+          <h1>SheetCodeRAG Workspace</h1>
+        </div>
+        <div class="top-actions">
+          <span id="backend-status" class="status-pill status-loading">???</span>
+          <button id="preview-button" class="tool-button" type="button">????</button>
+          <button id="tables-button" class="tool-button" type="button">???</button>
+          <button id="upload-button" class="tool-button" type="button">?????</button>
+          <button id="dingtalk-button" class="tool-button" type="button">?????</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-answer">
+          <div class="hero-copy">
+            <p class="eyebrow">Answer</p>
+            <div id="answer-output" class="answer-output">?????????</div>
+          </div>
+          <div class="answer-meta">
+            <div class="meta-card">
+              <p class="meta-label">Knowledge Base</p>
+              <p id="dataset-stats" class="meta-text">???...</p>
+            </div>
+            <div class="meta-card">
+              <p class="meta-label">Health</p>
+              <p id="health-output" class="meta-text">????????...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="composer-panel">
+          <div class="composer-head">
+            <div>
+              <p class="eyebrow">Run Retrieval</p>
+              <h2>? SheetCodeRAG ??</h2>
+            </div>
+            <div class="history-wrap">
+              <button id="history-toggle" class="ghost-button" type="button">????</button>
+              <div id="history-dropdown" class="history-dropdown hidden"></div>
+            </div>
+          </div>
+
+          <label class="composer-label" for="question-input">??</label>
+          <textarea id="question-input" class="composer-input" rows="8" placeholder="???????? RDS mysql ?????? code?"></textarea>
+
+          <div class="composer-actions">
+            <button id="ask-button" class="primary-button" type="button">????</button>
+            <button id="reset-button" class="ghost-button" type="button">??</button>
+            <button id="show-trace-button" class="ghost-button" type="button">????</button>
+            <button id="show-hits-button" class="ghost-button" type="button">????</button>
+          </div>
+
+          <div class="quick-row">
+            <span class="quick-label">????</span>
+            <div id="quick-question-list" class="quick-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="preview-dialog" class="modal-dialog">
+      <div class="modal-card wide">
+        <div class="modal-head"><h3>????</h3><button data-close="preview-dialog" class="icon-button" type="button">??</button></div>
+        <div class="image-frame large"><img id="template-preview" src="./template.jpg" alt="Template preview" /></div>
+      </div>
+    </dialog>
+
+    <dialog id="tables-dialog" class="modal-dialog">
+      <div class="modal-card extra-wide">
+        <div class="modal-head"><h3>???</h3><button data-close="tables-dialog" class="icon-button" type="button">??</button></div>
+        <div id="table-tabs" class="table-tabs"></div>
+        <div class="table-shell modal-table-shell"><table id="data-table" class="data-table"></table></div>
+      </div>
+    </dialog>
+
+    <dialog id="upload-dialog" class="modal-dialog">
+      <div class="modal-card">
+        <div class="modal-head"><h3>???????</h3><button data-close="upload-dialog" class="icon-button" type="button">??</button></div>
+        <form id="upload-form" class="stack-form">
+          <input id="upload-files" name="files" type="file" multiple accept=".txt,.md,.csv,.xlsx,.xlsm,.png,.jpg,.jpeg,.bmp" />
+          <button class="primary-button" type="submit">???????</button>
+        </form>
+        <div id="upload-result" class="result-box">????????</div>
+        <div id="files-list" class="file-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="history-dialog" class="modal-dialog">
+      <div class="modal-card wide">
+        <div class="modal-head"><h3>????</h3><button data-close="history-dialog" class="icon-button" type="button">??</button></div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="trace-dialog" class="modal-dialog">
+      <div class="modal-card wide">
+        <div class="modal-head"><h3>????</h3><button data-close="trace-dialog" class="icon-button" type="button">??</button></div>
+        <ul id="trace-list" class="trace-list"></ul>
+      </div>
+    </dialog>
+
+    <dialog id="hits-dialog" class="modal-dialog">
+      <div class="modal-card wide">
+        <div class="modal-head"><h3>????</h3><button data-close="hits-dialog" class="icon-button" type="button">??</button></div>
+        <ul id="hit-list" class="hit-list"></ul>
+      </div>
+    </dialog>
+
+    <dialog id="dingtalk-dialog" class="modal-dialog">
+      <div class="modal-card wide">
+        <div class="modal-head"><h3>???????</h3><button data-close="dingtalk-dialog" class="icon-button" type="button">??</button></div>
+        <form id="dingtalk-config-form" class="stack-form">
+          <label class="field"><span class="field-label">Webhook URL</span><input id="dingtalk-webhook" class="text-input" type="text" placeholder="https://oapi.dingtalk.com/robot/send?..." /></label>
+          <label class="field"><span class="field-label">Secret</span><input id="dingtalk-secret" class="text-input" type="text" placeholder="SEC..." /></label>
+          <div class="inline-actions">
+            <button class="primary-button" type="submit">??????</button>
+            <button id="send-latest-to-dingtalk" class="ghost-button" type="button">??????</button>
+          </div>
+        </form>
+        <div id="dingtalk-result" class="result-box">?? webhook ? secret ??????????????????</div>
+        <div class="result-box">
+          <strong>????????????</strong>
+          <p class="meta-text">1. ???? Excel ??RAG ????????</p>
+          <p class="meta-text">2. ????????????? webhook ???</p>
+          <p class="meta-text">3. ???????????????????? RAG????????????????????? <code>/api/dingtalk/callback</code>?</p>
+          <p class="meta-text">4. ????????????? 127.0.0.1???????????????????? HTTPS ???</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

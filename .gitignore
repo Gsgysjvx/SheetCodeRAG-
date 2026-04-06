@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.rag-cache/
+uploads/
+*.pyc
+*.pyo
+*.log
+*.tmp
+patch_*.py
+Thumbs.db
+.DS_Store

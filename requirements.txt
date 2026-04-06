@@ -1,0 +1,8 @@
+numpy==1.26.4
+langchain==1.2.10
+langchain-community==0.4.1
+langchain-text-splitters==1.1.0
+rapidocr-onnxruntime==1.4.4
+rank-bm25==0.2.2
+scikit-learn==1.5.1
+openpyxl==3.1.5
